@@ -1,5 +1,11 @@
-update: [ 'update/**', 'dependabot/**' ]
-documentation: [ 'docs/**' ]
-publish-docs: [ 'docs/**' ]
-pr: '**'
-release: 'prepare-to-release'
+# actions/labeler config. head-branch takes regular expressions that are tested against the PR branch name.
+update:
+  - head-branch: [ '^update/', '^dependabot/' ]
+documentation:
+  - head-branch: [ '^docs/' ]
+publish-docs:
+  - head-branch: [ '^docs/' ]
+pr:
+  - head-branch: [ '.*' ]
+release:
+  - head-branch: [ '^prepare-to-release$' ]
